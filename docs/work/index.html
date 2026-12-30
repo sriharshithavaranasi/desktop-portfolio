@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project notes · Sri Harshitha Varanasi</title>
+<style>
+
+
+*{box-sizing:border-box}
+body{background:#f9fbff;color:#192a42;margin:0;font:16px/1.57 "Segoe UI",Arial,sans-serif}
+main{max-width:960px;margin:auto;padding:clamp(18px,5vw,52px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid #b8c9e2}
+header span{font:bold 20px "Trebuchet MS",sans-serif;color:#164dab}
+a{color:#17488a;font:600 14px Tahoma,sans-serif;text-underline-offset:3px}
+section{padding-top:26px;display:grid;grid-template-columns: minmax(134px,31%) 1fr;gap:clamp(22px,4vw,44px)}
+figure{margin:6px 0 0}img{display:block;width:100%;border:5px solid white;box-shadow:1px 2px 8px #3820043d;border-radius:3px}
+h1{font-size:clamp(30px,5.3vw,48px);line-height:1.06;margin:.24em 0 .56em;letter-spacing:-.035em;color:#19295a}
+h2{font-size:1.23em;line-height:1.29;margin:0 0 .65em}
+p{margin:0 0 .83em}.by{color:#2156ad;font:600 14px/1.45 Tahoma,sans-serif}
+ul{padding:16px 0 5px;list-style:none;margin:0;color:#35517c;font:14px/1.65 Tahoma,sans-serif}li{padding:5px 0;border-bottom:1px dotted #91a8c2}footer{margin-top:15px;padding:16px 0 0;border:0;border-top:1px solid #b8c9e2}
+@media(max-width:525px){section{display:block;padding-top:20px}figure{float:right;width:31%;margin:0 1px 8px 15px}ul{display:none}header span{font-size:21px}h1{font-size:29px}h2{font-size:18px}}
+</style></head>
+<body><main>
+<header><span>Sri Harshitha Varanasi</span><a href="./?open=projects" target="_top" id="all">All projects</a></header>
+<section><figure><img id="art" alt=""><ul></ul></figure>
+<article><div class="by"></div><h1></h1><h2></h2></article></section>
+<footer><a id="email">Ask me about this project</a><a id="github" target="_blank" rel="noopener">GitHub profile</a><a id="next" target="_top"></a></footer>
+</main>
+<script type="module">
+import {stories} from './work/stories.js';
+import {getSite} from './lib/site.js';
+const $=q=>document.querySelector(q);
+const id=new URLSearchParams(location.search).get('p');
+const {settings,projects}=await getSite();
+const project=projects.find(p=>p.id===id && Object.hasOwn(stories,p.id));
+const route=(el,app,args)=>{
+  if(parent===window)return;
+  el.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();parent.postMessage({projectAction:app,args},location.origin);
+  });
+};
+route($('#all'),'projects');
+if(!project){
+  $('h1').textContent='Project unavailable';$('footer').hidden=true;
+}else{
+  const story=stories[id];
+  document.title=project.title+' · '+settings.displayName;
+  $('#art').src=project.cover;$('.by').textContent=story.context;
+  $('h1').textContent=project.title;$('h2').textContent=story.question;
+  for(const t of story.tags){const li=document.createElement('li');li.textContent=t;$('ul').append(li)}
+  for(const p of story.paragraphs){const el=document.createElement('p');el.textContent=p;$('article').append(el)}
+  const subject='About '+project.title;
+  $('#email').href='mailto:'+settings.contactEmail+'?subject='+encodeURIComponent(subject);
+  route($('#email'),'contact',{subject});
+  $('#github').href=settings.github;
+  const next=projects.find(p=>p.id===story.related);
+  if(next){$('#next').href='./?open=project:'+next.id;$('#next').textContent='Read next · '+next.title;route($('#next'),'browser',{projectId:next.id})}
+}
+</script></body></html>

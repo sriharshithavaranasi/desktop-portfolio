@@ -1,0 +1,105 @@
+{
+  "settings": {
+    "displayName": "Sri Harshitha Varanasi",
+    "nickname": "Harshitha",
+    "role": "Software engineering · AI security · Embedded systems",
+    "location": "Athens, Georgia",
+    "about": "I’m Harshitha, a computer science student at the University of Georgia. I build safeguards for AI agents at AgenTrust and lead a UGA research team studying how authority changes model responses. I also write firmware for devices like Lumi, a tactile braille tutor, and Bomma, my ESP32 backpack camera.",
+    "contactEmail": "sriharshitha.varanasi@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sri-harshitha-varanasi-274540229/",
+    "github": "https://github.com/sriharshithavaranasi",
+    "resumePdfUrl": "./data/Sri_Harshitha_Varanasi_Resume.pdf",
+    "featured": "",
+    "guestbookAuto": false
+  },
+  "projects": [
+    {
+      "id": "agentrust",
+      "title": "AgenTrust",
+      "category": "AI & research",
+      "year": "2026",
+      "description": "I build the safeguards that decide when an AI agent can act, when it needs to ask, and when it should stop.",
+      "url": "./work/?p=agentrust",
+      "type": "page",
+      "cover": "./data/covers/agentrust.jpg",
+      "visible": true
+    },
+    {
+      "id": "lumi",
+      "title": "Lumi",
+      "category": "Hardware",
+      "year": "2026",
+      "description": "A tactile braille tutor built for under $40. A photo becomes a lesson you can feel.",
+      "url": "./work/?p=lumi",
+      "type": "page",
+      "cover": "./data/covers/lumi.jpg",
+      "visible": true
+    },
+    {
+      "id": "authority",
+      "title": "The effect of authority on AI",
+      "category": "AI & research",
+      "year": "2026",
+      "description": "Our team compared 540 model responses to see what changes when the person asking sounds more authoritative.",
+      "url": "./work/?p=authority",
+      "type": "page",
+      "cover": "./data/covers/authority.jpg",
+      "visible": true
+    },
+    {
+      "id": "bomma",
+      "title": "Bomma",
+      "category": "Hardware",
+      "year": "",
+      "description": "My first hardware build. A backpack camera with a physical shutter and a gallery I can open on my phone.",
+      "url": "./work/?p=bomma",
+      "type": "page",
+      "cover": "./data/covers/bomma.jpg",
+      "visible": true
+    },
+    {
+      "id": "auditor",
+      "title": "Synthesis Quality Auditor",
+      "category": "AI & research",
+      "year": "2026",
+      "description": "A tool that compares each claim in an AI research summary with the source it came from.",
+      "url": "./work/?p=auditor",
+      "type": "page",
+      "cover": "./data/covers/auditor.jpg",
+      "visible": true
+    },
+    {
+      "id": "voltra",
+      "title": "VOLTra",
+      "category": "Data science",
+      "year": "2025",
+      "description": "A state-by-state look at the value of critical minerals lost when EV batteries go unrecycled.",
+      "url": "./work/?p=voltra",
+      "type": "page",
+      "cover": "./data/covers/voltra.jpg",
+      "visible": true
+    },
+    {
+      "id": "edge",
+      "title": "World Models at the Edge",
+      "category": "AI & research",
+      "year": "2026",
+      "description": "I lead a team testing how quickly world models can run on different hardware and how much energy they use.",
+      "url": "./work/?p=edge",
+      "type": "page",
+      "cover": "./data/covers/edge.jpg",
+      "visible": true
+    },
+    {
+      "id": "words",
+      "title": "Teaching & writing",
+      "category": "Language & writing",
+      "year": "2021–now",
+      "description": "Every week I teach advanced Telugu. I also write investigative stories about geopolitics for PGurus.",
+      "url": "./work/?p=words",
+      "type": "page",
+      "cover": "./data/covers/words.jpg",
+      "visible": true
+    }
+  ]
+}

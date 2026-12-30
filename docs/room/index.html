@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../">
+<style>
+@font-face{font-family:Caveat;src:url(./vendor/caveat.woff2);font-weight:600;font-display:swap}
+html:root{--ui-font:Tahoma,Verdana,sans-serif}
+.app-welcome .bigicon canvas{width:50px;border-radius:4px}
+.app-welcome .role{line-height:1.45}
+.app-welcome .row{gap:8px}
+.app-welcome .btns{flex-shrink:0}
+html .sm-name{font-size:14px}
+html .user-name{font-size:20px}
+html .app-about .ab-actions{flex-wrap:wrap}
+html .app-about .ab-bio,html .app-music .tt,.app-projects .pj-name{font-family:Tahoma,sans-serif}
+html .app-about .ab-nick{display:none}
+html .app-about .ab-terminal img{display:block;object-fit:cover}
+html .app-about .ab-head{min-height:122px}
+@media(max-width:560px){
+  html .app-welcome .row{flex-direction:column-reverse;gap:12px}
+  html .app-welcome .msg{gap:9px}
+  html .app-welcome .bigicon canvas{width:34px}
+  html .app-welcome .body{padding:12px 10px}
+  html .app-welcome .role{font-size:12px}
+  html .app-welcome .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  html .app-about .ab-actions .xp-btn{padding:3px 6px;min-width:0}
+  html .app-about .ab-terminal img{width:64px;height:64px}
+  html .user-name{font-size:17px}
+}
+.low-power .kz-face{box-shadow:0 5px 20px #0015316b,0 1px 0 2px #1d57dc}
+.low-power .lite-icon{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:6px;color:white;background:none;padding:3px;border:1px solid transparent;text-shadow:1px 1px 3px #000,0 0 3px #000;font:14px Tahoma,sans-serif;user-select:none}
+.low-power .lite-icon img{filter:drop-shadow(6px 9px 5px #11240052);transition:transform .18s}
+.low-power .lite-icon:hover img{transform:translateY(-5px)}
+.low-power .lite-icon:focus{border:1px dotted #d6e8ff;background:#0345c980}
+@media(max-width:560px){.low-power .lite-icon{font-size:12px}}
+@media(max-width:535px){
+  html #kz-boot .wordmark{font-size:13vw}
+  html #kz-boot .wm-xp{font-size:7vw}
+  html #kz-boot .boot-foot{display:none}
+  .app-about .ab-terminal img{width:100%!important;height:100%!important}
+  html .sm-name{font-size:13px}
+  html .kz-balloon{max-width:85vw}
+}
+html .app-projects .pj-tile .pj-name{font-size:14px;line-height:1.25}
+html .app-projects .pj-sub{font-size:12px}
+html .app-about .ab-bio{font-size:14px}
+html .app-music .mu-desc,html .app-music td{font-size:13px}
+
+/* Shared controls on the desktop taskbar and beside the room shortcuts. */
+.hx-mini{display:flex;align-items:center;box-sizing:border-box;gap:2px;flex:none;align-self:center;margin:0 9px;padding:2px 4px 2px 2px;background:linear-gradient(#1243aa,#1554bf);border-radius:6px;box-shadow:inset 1px 1px 2px #032e7b,inset 0 -1px 0 #528cff;color:#fff;font:12px Tahoma,sans-serif}
+.hx-mini[hidden],body.zoomed>.hx-mini,body.moving>.hx-mini,body>.hx-mini:not([hidden])+#music-shortcut{display:none}
+.hx-mini button{display:flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;color:inherit;background:transparent;border:0;border-radius:4px;cursor:pointer;font:inherit}
+.hx-mini button:hover:not(:disabled){background:#fff3}
+.hx-mini button:focus-visible{outline:2px solid #fff1b2;outline-offset:-2px}
+body>.hx-mini .hx-play{background:linear-gradient(#87cf66,#429c35 61%,#53a847);border-color:#c2eca6}
+body>.hx-mini .hx-play:hover{filter:brightness(1.15)}
+.hx-mini button:disabled{opacity:.45;cursor:default}
+.hx-mini .hx-play{border:1px solid #e3f3ff99;background:linear-gradient(#67bbff,#2177d5 58%,#539cee);border-radius:50%;box-shadow:0 1px 2px #0017477a}
+.hx-mini .hx-name{gap:7px;width:auto;padding:0 7px}
+.hx-mini .hx-name span{font-size:18px;color:#ffe387}
+.hx-mini .hx-name b{white-space:nowrap;max-width:138px;overflow:hidden;text-overflow:ellipsis}
+body>.hx-mini{position:fixed;right:20px;top:18px;margin:0;padding:5px;z-index:7;background:#111a2bee;border:1px solid #ffffff8a;box-shadow:0 2px 12px #0004;font-size:13px}
+body>.hx-mini button{height:33px;min-width:33px}
+@media(max-width:780px){
+ #taskbar .hx-mini{margin:0 4px}
+ #taskbar .hx-mini .hx-name b{display:none}
+ #taskbar .hx-mini .hx-name{padding:0 5px}
+ #taskbar .tray{padding:0 6px;gap:3px}
+}
+@media(max-width:560px){
+ #taskbar #start{padding:0 12px 0 7px;font-size:17px;gap:4px}
+ #taskbar .tasks{padding-left:4px;overflow-x:auto;scrollbar-width:none}
+ #taskbar .task{min-width:34px;flex-shrink:0;flex-basis:34px;padding:0 7px}
+ #taskbar .hx-mini:not([hidden])+.tray .tico:not([data-t="vol"]){display:none}
+ #taskbar .hx-mini{margin:0 3px}
+ #taskbar .hx-mini button{width:31px;height:32px}
+ #taskbar .hx-mini .hx-name{width:27px}
+ body>.hx-mini{top:14px;right:14px}
+ body>.hx-mini .hx-name b{max-width:28vw}
+}
+@media(max-width:375px){
+ #taskbar .hx-mini:not([hidden])+.tray .clock{display:none}
+}
+
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshitha XP: Sri Harshitha Varanasi's room</title>
+<meta name="description" content="Sri Harshitha Varanasi · UGA computer science student and AI security researcher. Explore AgenTrust, Lumi, Bomma and more in my interactive desktop portfolio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sri Harshitha Varanasi · AI Security &amp; Research">
+<meta property="og:description" content="Sri Harshitha Varanasi · UGA computer science student and AI security researcher. Explore AgenTrust, Lumi, Bomma and more in my interactive desktop portfolio.">
+<meta property="og:image" content="./data/covers/agentrust.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sri Harshitha Varanasi · Portfolio">
+<meta name="twitter:description" content="Sri Harshitha Varanasi · UGA computer science student and AI security researcher. Explore AgenTrust, Lumi, Bomma and more in my interactive desktop portfolio.">
+<meta name="twitter:image" content="./data/covers/agentrust.jpg">
+<script>if (/[?&](desktop|open|login|boot|shot)\b/.test(location.search)&&new URLSearchParams(location.search).get('open')!=='music') location.replace('./desktop/'+location.search+location.hash);</script>
+<link rel="icon" href="./data/covers/agentrust.jpg">
+<link rel="preload" href="./room/projA.jpg" as="image">
+<link rel="preload" href="./room/room.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="./vendor/three/build/three.module.js">
+<style>
+  html, body { margin: 0; height: 100%; background: #2a1d14; overflow: hidden; font-family: Tahoma, Verdana, sans-serif; }
+  canvas { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; }
+  /* instant still of the room while the 3D scene loads */
+  #poster { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 2; transition: opacity 1s ease; filter: saturate(1.05); }
+  #poster.gone { opacity: 0; pointer-events: none; }
+  #loadbar { position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 3; width: 180px; height: 14px; border: 2px solid #c9c2b8;
+             border-radius: 5px; background: rgba(0,0,0,.55); overflow: hidden; transition: opacity .6s; }
+  #loadbar i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: 0; border-radius: 2px; background: linear-gradient(#a9bdff, #2a52e8 55%, #5b7dff); transition: width .25s; }
+  #loadbar.gone { opacity: 0; }
+  #hint { position: fixed; left: 50%; bottom: 7vh; transform: translateX(-50%); color: #fff6e6; font-size: 15px; letter-spacing: .04em; z-index: 4;
+          text-shadow: 0 1px 6px #000; opacity: 0; transition: opacity .8s; pointer-events: none; white-space: nowrap; }
+  #hint.on { opacity: .92; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .btn { position: fixed; z-index: 6; color: #fff6e6; font-size: 12px; text-decoration: none; cursor: pointer; font-family: inherit;
+         border: 1px solid rgba(255,246,230,.45); padding: 6px 11px; border-radius: 3px; background: rgba(20,12,6,.55); opacity: .8; }
+  .btn:hover { opacity: 1; }
+  #skip { right: 18px; bottom: 16px; }
+  #back { left: 18px; top: 16px; display: none; }
+  body.zoomed #back { display: block; }
+  #full { right: 18px; top: 16px; display: none; }
+  /* phones: a friendly heads-up that the big screen is the real thing */
+  #note { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 6; display: none; align-items: center; gap: 8px; width: max-content; max-width: 92vw; box-sizing: border-box;
+          color: #fff6e6; font-size: 12.5px; line-height: 1.3; padding: 8px 10px 8px 12px; border-radius: 4px; border: 1px solid rgba(255,246,230,.4); background: rgba(20,12,6,.72); }
+  #note button { all: unset; cursor: pointer; padding: 2px 6px; opacity: .75; font-size: 14px; }
+  body.phone #note { display: flex; }
+  body.zoomed #note, body.note-off #note { display: none; }
+  body.zoomed.small #full { display: block; }
+  #rot { position: fixed; left: 0; right: 0; bottom: 5vh; text-align: center; color: #fff6e6; font-size: 12px; opacity: .7; z-index: 6; display: none; text-shadow: 0 1px 4px #000; pointer-events: none; }
+  @media (orientation: portrait) { body.zoomed.small #rot { display: block; } }
+  body.small #crt { border-radius: 8px / 7px; }
+  body.zoomed #skip, body.zoomed #hint { display: none; }
+  /* the live site, shown exactly over the CRT glass once the camera has pushed in */
+  #crt { position: fixed; z-index: 5; overflow: hidden; border-radius: 14px / 12px; opacity: 0; pointer-events: none; transition: opacity .12s ease;   /* leaves fast, so it never hangs in the air while the camera pulls back */
+         box-shadow: 0 0 0 2px #0a0b0b; background: #000; }   /* no glow outside the glass: it read as light leaking onto the bezel */
+  #crt.on { opacity: 1; pointer-events: auto; transition: opacity .5s ease; }
+  #crt iframe { border: 0; width: 100%; height: 100%; display: block; background: #000; }
+  #crt .glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.07) 3px),
+                radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.05) 0, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%);
+    box-shadow: inset 0 0 60px rgba(0,0,0,.55); }
+  /* hover label, small messages */
+  #tip { position: fixed; z-index: 6; pointer-events: none; color: #fff6e6; font-size: 12px; padding: 4px 8px; border-radius: 3px; background: rgba(20,12,6,.82);
+         border: 1px solid rgba(255,246,230,.35); opacity: 0; transition: opacity .15s; white-space: nowrap; transform: translateX(0); }
+  #tip.on { opacity: 1; }
+  #eggs { position: fixed; left: 18px; bottom: 54px; z-index: 6; color: #fff6e6; font-size: 11.5px; opacity: 0; transition: opacity .6s; pointer-events: none; text-shadow: 0 1px 4px #000; letter-spacing: .02em; }
+  #eggs.on { opacity: .7; }
+  body.zoomed #eggs { display: none; }
+  #toast { position: fixed; left: 50%; top: 18vh; transform: translateX(-50%); z-index: 8; color: #fff6e6; font-size: 14px; padding: 9px 14px; border-radius: 4px;
+           background: rgba(20,12,6,.86); border: 1px solid rgba(255,246,230,.4); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  /* fast lane button + panel */
+  #fast { left: 18px; bottom: 16px; background: #fff6e6; color: #2a1d14; border-color: #fff6e6; font-weight: bold; opacity: .95; }
+  #fast:hover { opacity: 1; background: #fff; }
+  body.zoomed #fast { left: auto; right: 18px; bottom: auto; top: 16px; }
+  body.zoomed.small #fast { top: 52px; }
+  .veil { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(12,7,4,.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); padding: 16px; box-sizing: border-box; }
+  .veil.on { display: flex; }
+  .x { position: absolute; top: 10px; right: 12px; all: unset; cursor: pointer; position: absolute; top: 8px; right: 10px; font-size: 18px; padding: 6px 10px; color: inherit; opacity: .7; }
+  .x:hover { opacity: 1; }
+  #lane-card { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 26px 28px 24px; border-radius: 8px;
+               background: #fbf6ec; color: #2a1d14; box-shadow: 0 20px 70px rgba(0,0,0,.6); font-family: Tahoma, Verdana, sans-serif; }
+  #lane-card h1 { margin: 0 34px 2px 0; font-size: 26px; letter-spacing: -.01em; }
+  #lane-card .role { margin: 0 0 12px; font-size: 13px; color: #8a4a12; font-weight: bold; }
+  #lane-card .about { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+  #lane-card h2 { margin: 20px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #7a6a58; }
+  #lane-card .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  #lane-card .go { all: unset; cursor: pointer; box-sizing: border-box; font-size: 13px; padding: 9px 14px; border-radius: 4px; border: 1px solid #2a1d14; color: #2a1d14; text-align: center; }
+  #lane-card .go:hover { background: #2a1d14; color: #fbf6ec; }
+  #lane-card .go.primary { background: #2a52e8; border-color: #2a52e8; color: #fff; font-weight: bold; }
+  #lane-card .go.primary:hover { background: #1d3fc0; }
+  #lane-card .go.wide { display: block; width: 100%; margin-top: 14px; }
+  #lane-card .go:focus-visible, #lane-card .card:focus-visible { outline: 2px solid #2a52e8; outline-offset: 2px; }
+  #lane-card .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #lane-card .card { all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border-radius: 6px; background: #fff; border: 1px solid #e2d6c2; }
+  #lane-card .card:hover { border-color: #2a52e8; }
+  #lane-card .card .pic { width: 100%; height: 96px; object-fit: cover; border-radius: 4px; margin-bottom: 4px; background: #e2d6c2; }
+  #lane-card .card .cat { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #8a4a12; }
+  #lane-card .card strong { font-size: 14px; line-height: 1.25; }
+  #lane-card .card .desc { font-size: 12px; line-height: 1.4; color: #5a4a3a; flex: 1; }
+  #lane-card .card .open { font-size: 11.5px; color: #2a52e8; margin-top: 4px; }
+  @media (max-width: 560px) { #lane-card { padding: 22px 18px 18px; } #lane-card .cards { grid-template-columns: 1fr; } #lane-card h1 { font-size: 22px; } }
+  /* lightbox for the work on the wall */
+  #lb { flex-direction: column; gap: 10px; color: #fff6e6; }
+  #lb-img { max-width: min(92vw, 720px); max-height: 72vh; border-radius: 3px; box-shadow: 0 18px 60px rgba(0,0,0,.7); background: #fff; }
+  #lb-t { font-size: 17px; font-weight: bold; text-align: center; }
+  #lb-d { font-size: 12.5px; opacity: .8; text-align: center; margin-top: 2px; }
+  #lb .nav { display: flex; gap: 8px; align-items: center; }
+  #lb .btn { position: static; }
+  #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 7; transition: opacity .45s ease; }
+</style>
+<style>
+#poster{width:110vmax;height:110vmax;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:center / 100% auto no-repeat url('./room/projA.jpg');filter:none}
+#poster>*{position:absolute;box-sizing:border-box;transform-origin:center}
+#poster .print{filter:brightness(.64) sepia(.22) saturate(.98);box-shadow:0 1px 3px #1e130b86;outline:1px solid #43301e}
+#poster .lite-target{cursor:pointer;background:transparent;border:none}
+#poster .lite-target:focus-visible{outline:2px dotted white}
+#poster .label{font:600 1.08vmax/.85 Caveat,cursive;color:#382414;text-align:center;pointer-events:none}
+#poster .label.tag{font:bold .57vmax sans-serif;color:#622a18;background:#cdab7c;padding:.13vmax .1vmax;letter-spacing:.06em}
+#poster .label.badge{background:#9b7155;color:#3c2219;font:600 .48vmax/1.4 sans-serif}
+#poster.lamp-off{background-image:url('./room/projA_off.jpg')}
+#poster.lamp-off .print{filter:brightness(.38) sepia(.4)}
+#poster .clickable:hover{cursor:pointer}
+#poster .clickable:focus-visible{outline:3px solid white}
+#poster .crt-idle{box-shadow:0 0 15px #9ac2f342;border-radius:4%;overflow:hidden}
+#poster .crt-idle img{width:100%;height:100%}
+#poster .print,.crt-idle{pointer-events:none}
+#poster .lite-target{padding:0}
+body #eggs{left:auto;right:32px;bottom:92px}
+#signature{position:fixed;z-index:4;left:clamp(22px,4vw,70px);bottom:clamp(28px,5.4vh,65px);pointer-events:none;color:#fff1d1;text-shadow:0 2px 6px #150804bb}
+#signature h1{font:700 clamp(33px,3.55vw,63px)/1.05 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.044em;margin:0 0 9px}
+#signature small{display:block;font:normal clamp(14px,1.06vw,18px)/1.4 Tahoma,sans-serif;letter-spacing:.02em}
+#shade{position:fixed;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,#100604ea,rgba(17,5,0,.38) 18%,transparent 33%)}
+body.zoomed #signature,body.zoomed #shade,body.moving #signature,body.moving #shade,body.moving #hint,body.moving #skip,body.moving #fast{display:none}
+body:not(.zoomed) #fast,body #skip{font-size:14px;opacity:1;padding:12px 19px;border-radius:5px;bottom:clamp(30px,5.6vh,68px);font-weight:600;line-height:1.3;box-shadow:0 3px 10px #0f010533}
+body:not(.zoomed) #fast{left:auto;right:calc(4vw + 163px);background:#331b1299;color:#fff2d6;border:1px solid #d6b698}
+body:not(.zoomed) #fast:hover{background:#643a28}
+body #skip{right:4vw;color:#341407;background:#ffda8b;border:1px solid #ffda8b;width:151px}
+body #skip:hover{background:#ffeac0}
+body #hint{bottom:calc(5.6vh + 61px);left:auto;right:4vw;transform:none;font:normal 15px Tahoma,sans-serif;animation:none}
+body #hint.on{animation:none;color:#ffefd9}
+body #lane-card .about{font:16px/1.42 "Segoe UI",Arial,sans-serif}
+body #lane-card .card .pic{object-position:50% 46%;height:108px}
+body #lane-card .card strong{font-size:16px}
+body #lane-card .card .desc{font-size:14px}
+body #lane-card .card .cat,body #lane-card .card .open{font-size:12px}
+body #lane-card .role{font-size:14px}
+body #lb-t{font-family:Tahoma,sans-serif}
+body #lb-img{box-shadow:0 5px 36px #1005038a;border:6px solid #fff3d9}
+body.phone #note{display:none}
+#loadbar{pointer-events:none}
+#light-mode{position:fixed;left:20px;top:18px;z-index:6}
+body.lite-room.zoomed #poster{display:none}
+body.lite-room #crt{inset:0;border-radius:0}
+body.lite-room.zoomed #crt{top:48px}
+body.lite-room.zoomed #back,body.lite-room.zoomed #fast{top:8px}
+body.lite-room.zoomed #fast{left:auto}
+body.lite-room .glass{display:none}
+body.lite-room.zoomed{background:#1e100b}
+body.lite-room #loadbar{display:none}
+#lane-card,#lb{font-family:Tahoma,sans-serif}
+@media(max-width:840px),(max-height:520px){
+ body #signature h1{font-size:clamp(24px,3.65vw,33px);margin-bottom:4px}
+ body #signature small{font-size:13px}
+ body #hint{display:none}
+ body #signature{bottom:20px;left:20px}
+ body:not(.zoomed) #fast,body #skip{padding:9px 10px;bottom:22px;font-size:13px}
+ body #skip{width:120px}
+ body:not(.zoomed) #fast{right:calc(4vw + 130px)}
+}
+@media(max-width:695px) and (orientation:portrait){
+ body #signature{bottom:max(94px,calc(76px + env(safe-area-inset-bottom)));left:0;width:100%;text-align:center}
+ body #signature h1{font-size:clamp(24px,7.7vw,40px)}
+ body #signature small{font-size:clamp(11px,3.35vw,14px)}
+ body #skip,body:not(.zoomed) #fast{width:43vw;bottom:max(30px,calc(16px + env(safe-area-inset-bottom)));font-size:14px;padding:11px 3px}
+ body:not(.zoomed) #fast{right:auto;left:6vw}
+ body #skip{right:6vw}
+ body #eggs{bottom:auto;top:18px;right:14px}
+ body #shade{background:linear-gradient(0deg,#120805 0%,#140905c7 16%,transparent 43%)}
+ body #lb .nav{display:flex;align-items:center;justify-content:center}
+ body #lb .nav .btn{padding:8px}
+ body #lb-img{max-width:78vw;max-height:56vh}
+ body #toast{width:max-content;max-width:80vw;text-align:center}
+}
+@media(max-height:430px){body #signature small{display:none} body #signature h1{font-size:27px}}
+@media(max-width:600px) and (orientation:landscape){body #signature{display:none}}
+body.lite-room #crt.on{transition:opacity .25s}
+body.lite-room.zoomed #back{left:16px}
+#poster .lite-target:hover{cursor:pointer}
+body.lite-room.moving #poster{pointer-events:none}
+body.lite-room.party #poster{animation:color-party 1.3s linear infinite}
+@keyframes color-party{to{filter:hue-rotate(360deg)}}
+@media (max-width:600px){
+  .lite-room #poster{width:101vmax;height:101vmax}
+  #lane-card .row .go{padding:8px 11px}
+}
+
+body #poster:not(.furnished){opacity:0;transition:none}
+body #poster.furnished:not(.gone){transition:opacity .28s ease}
+body.moving #light-mode,body.zoomed #light-mode{display:none}
+body #light-mode{font-size:12px;padding:7px 11px;letter-spacing:.02em;background:#22130caa;color:#ffeccd;border-color:#ffecd365;opacity:.88}
+body #light-mode:hover{opacity:1;background:#30170d}
+@media(max-width:700px){body #light-mode{display:none}}
+
+body #music-shortcut{right:20px;top:18px;display:flex;gap:7px;align-items:center;font:600 14px Tahoma,sans-serif;background:#171a25cc;border:1px solid #ffffff85;opacity:1;border-radius:5px;color:white;padding:9px 13px;box-shadow:0 2px 10px #0002}
+body #music-shortcut:hover{background:#174ca8}
+body #music-shortcut svg{color:#ffdd95}
+body.zoomed #music-shortcut,body.moving #music-shortcut{display:none}
+body #lane-card{background:#f6f8ff;color:#122340}
+body #lane-card .role,body #lane-card .card .open{color:#144eae}
+body #lane-card .card .cat,body #lane-card h2{color:#445675}
+body #lane-card .card{background:#fff;border-color:#bbcbe5}
+body #lane-card .card:hover{background:#eef5ff;border-color:#3167af}
+body #lane-card .card .desc{color:#26334e}
+body #lane-card .card .pic{height:120px}
+body #lane-card .go.wide{background:#15366c;color:#fff;border-color:#15366c}
+body #lane-card .go.wide:hover{background:#2453a1}
+@media(max-width:700px){body #music-shortcut{top:14px;right:14px}body #eggs{top:20px;left:12px;right:auto}}
+@media(max-height:430px){body #signature h1{font-size:23px}}
+/* Keep the same audio owner when a phone switches between room and desktop. */
+body.phone.zoomed #crt{inset:48px 0 0!important;width:auto!important;height:auto!important;border-radius:0}
+body.phone.zoomed #crt iframe{width:100%!important;height:100%!important;transform:none!important}
+body.phone.zoomed #back,body.phone.zoomed #fast{top:8px}
+body.phone.zoomed #full,body.phone.zoomed #rot,body.phone.zoomed .glass{display:none}
+
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+  <div id="poster"></div>
+  <a class="btn" id="light-mode" hidden></a>
+  <button id="music-shortcut" class="btn"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 3L18 1v12a3.4 2.7 0 1 1-2-2.45V5L9 6.4V15a3.4 2.7 0 1 1-2-2.45z"/></svg>My Music</button>
+  <div id="shade"></div>
+  <header id="signature"><h1>Sri Harshitha Varanasi</h1><small>Software engineering · AI security · Hardware</small></header>
+  <div id="loadbar"><i></i></div>
+  <div id="hint">Click the computer or explore my desk</div>
+  <button id="skip" class="btn">Open desktop</button>
+  <button id="back" class="btn">Back to room</button>
+  <button id="full" class="btn">Full screen ⤢</button>
+  <button id="fast" class="btn">Résumé &amp; work</button>
+  <div id="eggs"></div>
+  <div id="tip"></div>
+  <div id="toast" role="status"></div>
+  <div id="lane" class="veil" role="dialog" aria-modal="true" aria-label="Résumé and top work">
+    <div id="lane-card"><button id="lane-x" class="x" aria-label="Close">✕</button><div id="lane-body"><p>Loading…</p></div></div>
+  </div>
+  <div id="lb" class="veil" role="dialog" aria-modal="true" aria-label="Artwork">
+    <button id="lb-x" class="x" aria-label="Close">✕</button>
+    <img id="lb-img" alt="">
+    <div><div id="lb-t"></div><div id="lb-d"></div></div>
+    <div class="nav"><button id="lb-prev" class="btn">Previous</button><button id="lb-more" class="btn">Open project</button><button id="lb-next" class="btn">Next</button></div>
+  </div>
+  <div id="rot">Turn your phone sideways for a bigger screen.<br>Best experienced on a laptop or desktop.</div>
+  <div id="note"><span>💻 Best experienced on a laptop or desktop. You're seeing the pocket version.</span><button id="note-x" aria-label="Dismiss">✕</button></div>
+  <div id="crt"><div class="glass"></div></div>
+  <div id="fade"></div>
+  <noscript><p style="color:#fff">Sri Harshitha Varanasi: AI security · Machine learning research · Hardware. <a href="./data/Sri_Harshitha_Varanasi_Resume.pdf" style="color:#9cf">Download résumé</a></p></noscript>
+  <script type="module" src="./room/start.js"></script>
+</body>
+</html>

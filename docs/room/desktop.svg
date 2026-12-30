@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768">
+<defs>
+<linearGradient id="air" x2="0" y2="1"><stop stop-color="#1456c9"/><stop offset=".6" stop-color="#99d9ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="grass" x2=".15" y2="1"><stop stop-color="#a5db47"/><stop offset=".64" stop-color="#438c20"/><stop offset="1" stop-color="#67b528"/></linearGradient>
+<linearGradient id="bar" x2="0" y2="1"><stop stop-color="#478aff"/><stop offset=".3" stop-color="#1358dd"/><stop offset="1" stop-color="#1d4acc"/></linearGradient>
+<g id="cloud" fill="white"><ellipse rx="130" ry="34"/><circle cx="38" cy="-24" r="55"/><circle cx="-38" cy="-15" r="46"/></g>
+<g id="folder" fill="#ffce48" stroke="#875c0b" stroke-width="5"><path d="M0 0h30l8 12h50v46H0z"/><path fill="#fff5ac" d="M0 64l8-44h86l-9 44z"/></g>
+</defs>
+<rect width="1024" height="768" fill="url(#air)"/>
+<g opacity=".89"><use href="#cloud" x="86" y="250"/><use href="#cloud" x="620" y="143"/><use href="#cloud" x="959" y="214"/></g>
+<path d="M0 430Q450 245 1024 484V768H0Z" fill="url(#grass)"/>
+<path d="M0 656Q764 365 1024 426V768H0Z" fill="url(#grass)"/>
+<use href="#folder" x="70" y="97"/><use href="#folder" x="850" y="550"/>
+<g font-family="sans-serif" fill="white">
+<rect x="191" y="235" width="642" height="229" rx="10" fill="#ebe8d9" stroke="#1457ba" stroke-width="10"/>
+<rect x="187" y="230" width="650" height="53" rx="7" fill="url(#bar)"/>
+<text x="205" y="267" font-size="31" font-weight="bold">Welcome to Harshitha XP</text><text x="802" y="266" font-size="36">×</text>
+<text x="229" y="349" font-size="44" font-weight="bold" fill="#172344">Sri Harshitha Varanasi</text>
+<text x="231" y="410" font-size="30" fill="#353c40">AI security · Software · Hardware</text>
+<rect y="713" width="1024" height="55" fill="url(#bar)"/><rect y="713" width="159" height="55" rx="16" fill="#38a233"/>
+<text x="37" y="751" font-size="36" font-style="italic" font-weight="bold">start</text>
+</g></svg>
